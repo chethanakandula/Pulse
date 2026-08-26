@@ -33,12 +33,8 @@ nav{position:sticky;top:0;z-index:100;padding:12px 24px;display:flex;justify-con
 .issue-arrow{font-size:14px;color:var(--a);opacity:0;transition:all .18s}
 footer{border-top:1px solid var(--br);padding:20px;text-align:center;font-size:10px;color:var(--td);margin-top:0}footer a{color:var(--tm)}
 </style>
-<script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz" integrity="sha384-TQgP6oZ+yX8iXNS4m0H7LuWSyrhEfoifZx/7cP3qSQU869coM2r0irxJEPQ82Nl+" crossorigin="anonymous"></script>
+<script type="module" src="/src/amplitude.js"></script>
 <script>
-window.amplitude.init('577c366db7be49e45515c173c0bf68c', {
-  serverUrl: 'https://api2.amplitude.com/2/httpapi',
-  autocapture: { pageViews: true, sessions: true }
-});
 window.onerror = function(msg) {
   window.amplitude.track('error encountered', { error_message: String(msg), error_context: window.location.href, error_category: 'runtime' });
 };

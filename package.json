@@ -1,0 +1,18 @@
+{
+  "name": "pulse",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Pulse — AI × Design, distilled weekly.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@amplitude/unified": "^1"
+  },
+  "devDependencies": {
+    "vite": "^5"
+  }
+}

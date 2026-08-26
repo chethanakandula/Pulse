@@ -161,14 +161,8 @@ footer a{color:var(--tm)}
 .c,.vid-card,.src-card{opacity:0;animation:ci .45s ease-out forwards}
 @keyframes ci{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 </style>
-<script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz" integrity="sha384-TQgP6oZ+yX8iXNS4m0H7LuWSyrhEfoifZx/7cP3qSQU869coM2r0irxJEPQ82Nl+" crossorigin="anonymous"></script>
+<script type="module" src="/src/home.js"></script>
 <script>
-// Amplitude init
-window.amplitude.init('577c366db7be49e45515c173c0bf68c', {
-  serverUrl: 'https://api2.amplitude.com/2/httpapi',
-  autocapture: { pageViews: true, sessions: true }
-});
-
 // Error tracking
 window.onerror = function(msg, src, line, col, err) {
   window.amplitude.track('error encountered', {
