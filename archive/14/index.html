@@ -161,12 +161,12 @@ footer a{color:var(--tm)}
 .c,.vid-card,.src-card{opacity:0;animation:ci .45s ease-out forwards}
 @keyframes ci{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 </style>
-<script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz" integrity="sha384-TQgP6oZ+yX8iXNS4m0H7LuWSyrhEfoifZx/7cP3qSQU869coM2r0irxJEPQ82Nl+" crossorigin="anonymous"></script>
 <script>
-window.amplitude.init('577c366db7be49e45515c173c0bf68c', {
-  serverUrl: 'https://api2.amplitude.com/2/httpapi',
-  autocapture: { pageViews: true, sessions: true }
-});
+// Amplitude pre-init buffer. The SDK loads as an ES module (deferred), so anything
+// tracked before it arrives is queued here and replayed once the real SDK is in place.
+window.amplitude = { _preInit: [], track: function(){ this._preInit.push(arguments) } };
+</script>
+<script>
 window.onerror = function(msg) {
   window.amplitude.track('error encountered', { error_message: String(msg), error_context: window.location.href, error_category: 'runtime' });
 };
@@ -255,6 +255,22 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+</script>
+<script type="module">
+// Amplitude Unified SDK (analytics + session replay), pinned to the current major.
+// This project has no bundler, so the package is loaded as an ES module from a CDN
+// instead of being resolved out of node_modules; the import shape is the same.
+import * as amplitude from 'https://esm.sh/@amplitude/unified@1';
+
+// Amplitude ingestion key — public by design; move to an env var when you set up environments.
+const AMPLITUDE_API_KEY = 'ddfecf1f38dcd0706333eaa9dbbb3b00';
+
+amplitude.initAll(AMPLITUDE_API_KEY, {"analytics":{"autocapture":true},"sessionReplay":{"sampleRate":1}});
+
+// Hand the real SDK to the page, then replay anything tracked while it was loading.
+const preInit = (window.amplitude && window.amplitude._preInit) || [];
+window.amplitude = amplitude;
+for (const args of preInit) amplitude.track.apply(null, args);
 </script>
 </head>
 <body>
